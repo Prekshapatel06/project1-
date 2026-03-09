@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI System Health Monitor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            width: 400px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>AI System Health Monitor</h2>
+
+        <form action="/analyze" method="POST">
+            <input type="number" name="cpu_usage" placeholder="CPU Usage" required>
+            <input type="number" name="memory_usage" placeholder="Memory Usage" required>
+            <input type="number" name="disk_io" placeholder="Disk IO" required>
+            <input type="number" name="network_load" placeholder="Network Load" required>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">{{ result }}</div>
+        <div class="result">{{ anomaly }}</div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
